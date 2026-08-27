@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>TypeWriter</title>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="author" content="kashish jain" />
+		<meta name="description" content="Whenever I Type the box colour will change and if same words occurs then also colour will change" />
+		<meta name="keywords" content="color themes, theme switcher, website themes, color palette, web design, user interface, UI design, theme preview, design inspiration, responsive design, JavaScript, DOM manipulation, interactive webpage, Tailwind CSS,frontend development, web development, dark mode, light mode, color schemes, website customization" />
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+		
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+			*{
+				font-family: 'Poppins', sans-serif;
+			}
+		</style>
+	</head>
+	<body>
+		<section>
+			<nav class="z-50 flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-32 backdrop-blur text-slate-800 text-s  ">
+			 
+				<div class="hidden md:flex items-center gap-8 transition duration-500 ">
+					<a href="#" class="hover:text-slate-500 transition">
+						UNFORGETABLE MEMORIES
+					</a>
+					<a href="#" class="hover:text-slate-500 transition">
+						MESSAGES
+					</a>
+					<a href="#" class="hover:text-slate-500 transition">
+						SWEET THOUGHTS
+					</a>
+					<a href="#" class="hover:text-slate-500 transition">
+						GOOD WISHES
+					</a>
+				</div>
+
+				<button class="hidden md:block px-6 py-2.5 text-black bg-[#d1b2d1] hover:bg-[#8a588a] hover:text-white active:scale-95 transition-all rounded-md  border-2  border-black">
+					Request free trial
+				</button>
+			</nav>
+			<hr>
+			<main class="flex flex-col max-md:gap-20 md:flex-row pb-10 items-center justify-between mt-10 px-4 md:px-16 lg:px-24 xl:px-32">
+				<div class="flex flex-col items-center md:items-start">
+					<h1 class="text-center md:text-left text-4xl leading-x[46px] md:text-4xl md:leading-[68px] font-semibold max-w-xl ">
+						An Innovative / Intresting Type-Writer
+						is here !!
+					</h1>
+					<p class="text-center md:text-left text-sm text-slate-700 max-w-lg mt-2">
+					   Explore multiple Text-Writer  with color themes and
+					   instantly preview how different palettes can transform the look and feel of a container.
+					</p>
+					<div class="flex items-center gap-4 mt-8 text-sm">
+						<button class="bg-[#d1b2d1] hover:bg-[#8a588a] text-black hover:text-white active:scale-95 transition rounded-md px-7 h-11 border-2  border-black">
+							Get started
+						</button>
+					</div>
+				</div>
+			
+				<div class="relative p-4 bg-white rounded-lg shadow max-w-150  h-80  w-150 border-black  border-3 text-xl">
+					<p id="WrittenText"  class="absolute fixed text-gray-700 p-5 w-140  text-[#8a588a]  border border-red-500 rounded-md  transition duration-300 ease focus:outline-none focus:border-red-500 hover:border-red-300 shadow-m focus:shadow h-70"> 
+						 focused on finding inner peace, maintaining a positive mindset, and embracing the present moment to carry with you throughout the day. 
+						 True peace begins the moment you decide not to let another person or event dictate your emotions.  
+						 Remember to breathe deeply, let go of the things you cannot control, and focus entirely on the beautiful moments happening right now. 
+					</p>
+				</div>
+			</main>
+		</section>
+		
+		<input id="TypingText" class="absolute fixed ml-80 text-black size-40 p-5 w-220 border border-red-500 rounded-md h-30"> <br> <br> <br> <br> <br> <br>
+		<button onclick="checkText()" class="bg-[#d1b2d1] hover:bg-[#8a588a] text-black ml-170 hover:text-white active:scale-95 transition rounded-md px-7 h-9 border-2  border-black">
+				Click On
+		</button>
+		
+		<script>
+			let originalText = document.getElementById("WrittenText").innerText.trim();
+			let start = 0;
+			let result = "";
+
+			function checkText() {
+
+				let text2 = document.getElementById("TypingText").value.trim();
+
+				while (originalText.charAt(start) == " ") {
+					result += "<span style='color:green'> </span>";
+					start++;
+				}
+
+				for (let i = 0; i < text2.length; i++){
+				
+					if (originalText.charAt(start).toLowerCase() == text2.charAt(i).toLowerCase()) {
+						result += "<span style='color:green'>" + originalText.charAt(start) + "</span>";
+					}
+					else {
+						result += "<span style='color:red'>" + originalText.charAt(start) + "</span>";
+					}
+					start++;
+				}
+
+				let word = result;
+
+				for (let i = start; i < originalText.length; i++) {
+					word += originalText.charAt(i);
+				}
+
+				document.getElementById("WrittenText").innerHTML = word;
+				document.getElementById("TypingText").value = "";
+			}
+		</script>
+		
+	</body> 
+</html>
